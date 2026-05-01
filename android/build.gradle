@@ -1,0 +1,55 @@
+buildscript {
+    ext {
+        buildToolsVersion = "35.0.0"
+        minSdkVersion = 23
+        compileSdkVersion = 34
+        targetSdkVersion = 35
+        ndkVersion = "25.1.8937393"
+        //   ndkVersion = "27.1.12297006"
+        // kotlinVersion = "1.8.0"
+            kotlinVersion = "1.9.22"
+        pdfViewerVersion = "3.2.0-beta.1"
+        pdfViewerRepo = "com.github.mhiew"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // dependencies {
+    //     classpath("com.android.tools.build:gradle")
+    //     classpath("com.facebook.react:react-native-gradle-plugin")
+    //     classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    //     classpath "com.google.gms:google-services:4.4.1"
+    // }
+    dependencies {
+    // classpath("com.android.tools.build:gradle:8.2.2") // Update Gradle plugin
+    classpath("com.android.tools.build:gradle:8.6.0")
+    classpath("com.facebook.react:react-native-gradle-plugin:0.73.3") // Update RN Gradle Plugin
+    // classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24") // Update Kotlin Plugin
+    
+    classpath "com.google.gms:google-services:4.4.1" // Keep latest Google services
+    }
+
+}
+
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty("kotlinOptions")) {
+            project.kotlinOptions {
+                jvmTarget = "1.8"
+            }
+        }
+        configurations.all {
+            resolutionStrategy {
+                force "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+                force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24"
+                force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24"
+                force "org.jetbrains.kotlin:kotlin-reflect:1.9.24"
+                force "androidx.core:core-ktx:1.13.1"
+            }
+        }
+    }
+}
+
+
+apply plugin: "com.facebook.react.rootproject"

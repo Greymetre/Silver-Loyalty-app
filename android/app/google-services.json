@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "734227698287",
+    "project_id": "silversaarthi",
+    "storage_bucket": "silversaarthi.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734227698287:android:47d4212e0f6fc43e58339a",
+        "android_client_info": {
+          "package_name": "com.silverproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbcqHk1abYzozhsmOQr1Lv8dXuEROEoQs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
